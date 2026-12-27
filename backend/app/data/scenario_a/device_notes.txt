@@ -1,0 +1,5 @@
+[2026-12-09T04:40:00Z] FORENSIC_TRIAGE_DEVICE_ID=DEV-AND-441 MAC=00:1A:2B:3C:4D:5E OWNER_PHONE=+91-97XXXXXX22 ACCOUNT=ACC-1042
+[2026-12-09T04:41:15Z] BROWSER_HISTORY visited https://kyc-verify.payshield-alerts.example/upi-update?ref=S-01 resolved_ip=203.0.113.45
+[2026-12-09T04:42:00Z] SMS_INBOUND sender=+91-98XXXXXX10 ref=S-01 body="Approve UPI collect to ACC-9981 for KYC sync"
+[2026-12-09T04:43:10Z] BANK_ALERT_SMS ref=TXN-20261209-77 debit=48500.00 from=ACC-1042 to=ACC-9981
+[2026-12-09T04:45:00Z] GAP_NOTE telecom_otp_gateway_log=MISSING bank_device_fingerprint_log=MISSING (awaiting carrier subpoena)

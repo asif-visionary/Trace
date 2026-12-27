@@ -1,0 +1,72 @@
+{
+  "scenario_id": "scenario_a",
+  "title": "Phishing and UPI Fraud",
+  "description": "Credential-harvesting phishing email, malicious KYC URL interaction, social engineering chat contact, and unauthorized UPI collect transfer to a mule account.",
+  "clock_offsets_seconds": {},
+  "expected_suspects": ["S-01"],
+  "expected_entities": [
+    {"entity_type": "suspect_id", "value": "S-01", "source_refs": [{"file_name": "phishing_email.eml", "line_number": 7}, {"file_name": "chat_export.txt", "line_number": 1}]},
+    {"entity_type": "ip", "value": "203.0.113.45", "source_refs": [{"file_name": "phishing_email.eml", "line_number": 2}, {"file_name": "web_access.log", "line_number": 2}, {"file_name": "bank_transactions.csv", "line_number": 4}]},
+    {"entity_type": "ip", "value": "192.0.2.15", "source_refs": [{"file_name": "web_access.log", "line_number": 1}, {"file_name": "bank_transactions.csv", "line_number": 2}]},
+    {"entity_type": "phone", "value": "+91-98XXXXXX10", "source_refs": [{"file_name": "phishing_email.eml", "line_number": 17}, {"file_name": "chat_export.txt", "line_number": 1}, {"file_name": "bank_transactions.csv", "line_number": 4}]},
+    {"entity_type": "phone", "value": "+91-97XXXXXX22", "source_refs": [{"file_name": "chat_export.txt", "line_number": 2}, {"file_name": "device_notes.txt", "line_number": 1}]},
+    {"entity_type": "phone", "value": "+91-90XXXXXX01", "source_refs": [{"file_name": "bank_transactions.csv", "line_number": 2}]},
+    {"entity_type": "phone", "value": "+91-90XXXXXX02", "source_refs": [{"file_name": "bank_transactions.csv", "line_number": 3}]},
+    {"entity_type": "transaction_id", "value": "TXN-20261209-71", "source_refs": [{"file_name": "bank_transactions.csv", "line_number": 2}]},
+    {"entity_type": "transaction_id", "value": "TXN-20261209-73", "source_refs": [{"file_name": "bank_transactions.csv", "line_number": 3}]},
+    {"entity_type": "transaction_id", "value": "TXN-20261209-77", "source_refs": [{"file_name": "bank_transactions.csv", "line_number": 4}, {"file_name": "chat_export.txt", "line_number": 4}, {"file_name": "device_notes.txt", "line_number": 4}]},
+    {"entity_type": "transaction_id", "value": "TXN-20261209-78", "source_refs": [{"file_name": "bank_transactions.csv", "line_number": 5}]},
+    {"entity_type": "account", "value": "ACC-1042", "source_refs": [{"file_name": "phishing_email.eml", "line_number": 12}, {"file_name": "bank_transactions.csv", "line_number": 4}]},
+    {"entity_type": "account", "value": "ACC-9981", "source_refs": [{"file_name": "chat_export.txt", "line_number": 3}, {"file_name": "bank_transactions.csv", "line_number": 4}]},
+    {"entity_type": "account", "value": "ACC-9994", "source_refs": [{"file_name": "bank_transactions.csv", "line_number": 5}]},
+    {"entity_type": "account", "value": "ACC-3011", "source_refs": [{"file_name": "bank_transactions.csv", "line_number": 2}]},
+    {"entity_type": "account", "value": "ACC-3055", "source_refs": [{"file_name": "bank_transactions.csv", "line_number": 3}]},
+    {"entity_type": "mac", "value": "00:1A:2B:3C:4D:5E", "source_refs": [{"file_name": "device_notes.txt", "line_number": 1}]},
+    {"entity_type": "email", "value": "bounce-kyc@payshield-alerts.example", "source_refs": [{"file_name": "phishing_email.eml", "line_number": 1}]},
+    {"entity_type": "email", "value": "support-verify@payshield-alerts.example", "source_refs": [{"file_name": "phishing_email.eml", "line_number": 4}]},
+    {"entity_type": "email", "value": "support-desk@payshield-alerts.example", "source_refs": [{"file_name": "phishing_email.eml", "line_number": 5}]},
+    {"entity_type": "email", "value": "ananya.sharma@example.in", "source_refs": [{"file_name": "phishing_email.eml", "line_number": 6}]},
+    {"entity_type": "url", "value": "https://kyc-verify.payshield-alerts.example/upi-update?ref=S-01", "source_refs": [{"file_name": "phishing_email.eml", "line_number": 15}, {"file_name": "web_access.log", "line_number": 2}]},
+    {"entity_type": "url", "value": "https://kyc-verify.payshield-alerts.example/upi-update", "source_refs": [{"file_name": "chat_export.txt", "line_number": 1}]},
+    {"entity_type": "url", "value": "https://kyc-verify.payshield-alerts.example/submit-pin", "source_refs": [{"file_name": "web_access.log", "line_number": 3}]},
+    {"entity_type": "url", "value": "https://kyc-verify.payshield-alerts.example/admin/harvest?account=ACC-1042", "source_refs": [{"file_name": "web_access.log", "line_number": 4}]},
+    {"entity_type": "url", "value": "https://bank.example.in/home", "source_refs": [{"file_name": "web_access.log", "line_number": 1}]},
+    {"entity_type": "url", "value": "https://mail.example.in/", "source_refs": [{"file_name": "web_access.log", "line_number": 2}]}
+  ],
+  "expected_relationships": [
+    {"source": "S-01", "target": "203.0.113.45", "relationship_type": "CO_OCCURS_WITH"},
+    {"source": "S-01", "target": "+91-98XXXXXX10", "relationship_type": "CO_OCCURS_WITH"},
+    {"source": "S-01", "target": "https://kyc-verify.payshield-alerts.example/upi-update?ref=S-01", "relationship_type": "CO_OCCURS_WITH"},
+    {"source": "S-01", "target": "ACC-9981", "relationship_type": "CO_OCCURS_WITH"},
+    {"source": "+91-98XXXXXX10", "target": "ACC-9981", "relationship_type": "CO_OCCURS_WITH"},
+    {"source": "TXN-20261209-77", "target": "ACC-1042", "relationship_type": "CO_OCCURS_WITH"},
+    {"source": "TXN-20261209-77", "target": "ACC-9981", "relationship_type": "CO_OCCURS_WITH"},
+    {"source": "TXN-20261209-77", "target": "203.0.113.45", "relationship_type": "CO_OCCURS_WITH"},
+    {"source": "TXN-20261209-77", "target": "+91-98XXXXXX10", "relationship_type": "CO_OCCURS_WITH"},
+    {"source": "ACC-9981", "target": "ACC-9994", "relationship_type": "CO_OCCURS_WITH"}
+  ],
+  "expected_event_order": [
+    {"order_index": 1, "source_file": "bank_transactions.csv", "line_number": 2, "corrected_utc_timestamp": "2026-12-09T03:40:00Z", "label": "Baseline grocery UPI payment TXN-20261209-71"},
+    {"order_index": 2, "source_file": "bank_transactions.csv", "line_number": 3, "corrected_utc_timestamp": "2026-12-09T04:05:00Z", "label": "Baseline cafe UPI payment TXN-20261209-73"},
+    {"order_index": 3, "source_file": "phishing_email.eml", "line_number": 3, "corrected_utc_timestamp": "2026-12-09T04:15:00Z", "label": "Phishing email delivered from 203.0.113.45"},
+    {"order_index": 4, "source_file": "web_access.log", "line_number": 2, "corrected_utc_timestamp": "2026-12-09T04:22:10Z", "label": "Malicious KYC URL visited"},
+    {"order_index": 5, "source_file": "web_access.log", "line_number": 3, "corrected_utc_timestamp": "2026-12-09T04:24:35Z", "label": "Credential submission POST to phishing page"},
+    {"order_index": 6, "source_file": "chat_export.txt", "line_number": 1, "corrected_utc_timestamp": "2026-12-09T04:27:15Z", "label": "Social engineering chat contact by S-01"},
+    {"order_index": 7, "source_file": "bank_transactions.csv", "line_number": 4, "corrected_utc_timestamp": "2026-12-09T04:31:45Z", "label": "Suspicious UPI collect TXN-20261209-77 to ACC-9981"},
+    {"order_index": 8, "source_file": "bank_transactions.csv", "line_number": 5, "corrected_utc_timestamp": "2026-12-09T04:35:20Z", "label": "Rapid mule cash-out TXN-20261209-78 from ACC-9981"}
+  ],
+  "expected_findings": [
+    {"rule_id": "RULE-PHISH-01", "is_gap": false},
+    {"rule_id": "RULE-WEB-01", "is_gap": false},
+    {"rule_id": "RULE-SOCIAL-01", "is_gap": false},
+    {"rule_id": "RULE-FRAUD-01", "is_gap": false},
+    {"rule_id": "GAP-AUTH-01", "is_gap": true}
+  ],
+  "retrieval_queries": [
+    {"query": "203.0.113.45", "expected_file": "phishing_email.eml", "expected_line": 2},
+    {"query": "TXN-20261209-77", "expected_file": "bank_transactions.csv", "expected_line": 4},
+    {"query": "ACC-9981", "expected_file": "chat_export.txt", "expected_line": 3},
+    {"query": "+91-98XXXXXX10", "expected_file": "phishing_email.eml", "expected_line": 17},
+    {"query": "S-01", "expected_file": "web_access.log", "expected_line": 4}
+  ]
+}

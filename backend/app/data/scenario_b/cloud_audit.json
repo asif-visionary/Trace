@@ -1,0 +1,36 @@
+[
+  {
+    "event_id": "CLD-01",
+    "timestamp": "2026-12-09T17:06:00Z",
+    "actor": "EMP-2217",
+    "source_ip": "198.51.100.42",
+    "action": "BULK_DOWNLOAD",
+    "file_name": "customer_db_backup.sql",
+    "archive_size": "0.9 GB",
+    "api_token": "TOK-9942-AX",
+    "status": "SUCCESS"
+  },
+  {
+    "event_id": "CLD-02",
+    "timestamp": "2026-12-09T17:08:30Z",
+    "actor": "EMP-2217",
+    "source_ip": "198.51.100.42",
+    "action": "ARCHIVE_EXPORT_DOWNLOAD",
+    "file_name": "repo_snapshot.zip",
+    "archive_size": "1.8 GB",
+    "api_token": "TOK-9942-AX",
+    "status": "SUCCESS"
+  },
+  {
+    "event_id": "CLD-03",
+    "timestamp": "2026-12-09T17:14:20Z",
+    "actor": "S-02",
+    "source_ip": "203.0.113.88",
+    "action": "UNAUTHORIZED_EXTERNAL_DOWNLOAD",
+    "file_name": "repo_snapshot.zip",
+    "secondary_file": "customer_db_backup.sql",
+    "archive_size": "1.8 GB",
+    "api_token": "TOK-9942-AX",
+    "status": "SUCCESS"
+  }
+]

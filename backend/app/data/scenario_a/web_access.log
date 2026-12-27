@@ -1,0 +1,4 @@
+192.0.2.15 - ananya.sharma [2026-12-09T04:19:40Z] "GET https://bank.example.in/home HTTP/1.1" 200 4120 "-" "Mozilla/5.0 (Linux; Android 14)"
+192.0.2.15 - ananya.sharma [2026-12-09T04:22:10Z] "GET https://kyc-verify.payshield-alerts.example/upi-update?ref=S-01 HTTP/1.1" 200 6840 "https://mail.example.in/" "Mozilla/5.0 (Linux; Android 14)" server=203.0.113.45 session=SESS-8841
+192.0.2.15 - ananya.sharma [2026-12-09T04:24:35Z] "POST https://kyc-verify.payshield-alerts.example/submit-pin HTTP/1.1" 200 512 "https://kyc-verify.payshield-alerts.example/upi-update?ref=S-01" "Mozilla/5.0 (Linux; Android 14)" server=203.0.113.45 account=ACC-1042 session=SESS-8841 action=credential_submit
+203.0.113.45 - S-01 [2026-12-09T04:26:05Z] "GET https://kyc-verify.payshield-alerts.example/admin/harvest?account=ACC-1042 HTTP/1.1" 200 1024 "-" "curl/8.6.0" session=SESS-8841

@@ -1,0 +1,21 @@
+Return-Path: <bounce-kyc@payshield-alerts.example>
+Received: from mail-relay.payshield-alerts.example (203.0.113.45) by mx.example.in with ESMTPS id kyc-9912; Wed, 09 Dec 2026 04:15:00 +0000
+Date: Wed, 09 Dec 2026 04:15:00 +0000
+From: "PayShield UPI Support" <support-verify@payshield-alerts.example>
+Reply-To: support-desk@payshield-alerts.example
+To: ananya.sharma@example.in
+Subject: Urgent: Verify UPI KYC within 30 minutes to avoid account hold (Ref S-01)
+Message-ID: <20261209041500.771@payshield-alerts.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Dear Customer (Account ACC-1042),
+
+Your UPI handle requires immediate KYC re-verification to prevent temporary suspension.
+Complete verification at: https://kyc-verify.payshield-alerts.example/upi-update?ref=S-01
+
+For assisted verification, call or WhatsApp our support officer S-01 on +91-98XXXXXX10.
+Failure to verify may block outgoing transfers from ACC-1042.
+
+Regards,
+PayShield Compliance Desk

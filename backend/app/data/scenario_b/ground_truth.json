@@ -1,0 +1,58 @@
+{
+  "scenario_id": "scenario_b",
+  "title": "After-Hours Insider Data Theft and Account Takeover",
+  "description": "Failed after-hours VPN logins followed by success, workstation AD correlation, bulk cloud archive downloads, chat API token sharing, external download, and missing firewall corroboration.",
+  "clock_offsets_seconds": {
+    "vpn_auth.csv": -120
+  },
+  "expected_suspects": ["S-02", "EMP-2217"],
+  "expected_entities": [
+    {"entity_type": "employee_id", "value": "EMP-2217", "source_refs": [{"file_name": "vpn_auth.csv", "line_number": 2}, {"file_name": "active_directory.log", "line_number": 1}, {"file_name": "cloud_audit.json", "line_number": 5}]},
+    {"entity_type": "suspect_id", "value": "S-02", "source_refs": [{"file_name": "cloud_audit.json", "line_number": 27}, {"file_name": "chat_export.txt", "line_number": 1}]},
+    {"entity_type": "ip", "value": "198.51.100.42", "source_refs": [{"file_name": "vpn_auth.csv", "line_number": 2}, {"file_name": "firewall.log", "line_number": 1}, {"file_name": "active_directory.log", "line_number": 1}]},
+    {"entity_type": "ip", "value": "203.0.113.88", "source_refs": [{"file_name": "cloud_audit.json", "line_number": 28}, {"file_name": "chat_export.txt", "line_number": 2}]},
+    {"entity_type": "ip", "value": "192.0.2.10", "source_refs": [{"file_name": "firewall.log", "line_number": 1}]},
+    {"entity_type": "ip", "value": "192.0.2.25", "source_refs": [{"file_name": "firewall.log", "line_number": 2}]},
+    {"entity_type": "mac", "value": "00:1B:44:11:3A:B7", "source_refs": [{"file_name": "vpn_auth.csv", "line_number": 2}, {"file_name": "active_directory.log", "line_number": 1}]},
+    {"entity_type": "api_token", "value": "TOK-9942-AX", "source_refs": [{"file_name": "cloud_audit.json", "line_number": 10}, {"file_name": "chat_export.txt", "line_number": 2}]},
+    {"entity_type": "filename", "value": "customer_db_backup.sql", "source_refs": [{"file_name": "cloud_audit.json", "line_number": 8}, {"file_name": "chat_export.txt", "line_number": 1}]},
+    {"entity_type": "filename", "value": "repo_snapshot.zip", "source_refs": [{"file_name": "cloud_audit.json", "line_number": 19}, {"file_name": "chat_export.txt", "line_number": 1}]}
+  ],
+  "expected_relationships": [
+    {"source": "EMP-2217", "target": "198.51.100.42", "relationship_type": "CO_OCCURS_WITH"},
+    {"source": "EMP-2217", "target": "00:1B:44:11:3A:B7", "relationship_type": "CO_OCCURS_WITH"},
+    {"source": "EMP-2217", "target": "TOK-9942-AX", "relationship_type": "CO_OCCURS_WITH"},
+    {"source": "EMP-2217", "target": "customer_db_backup.sql", "relationship_type": "CO_OCCURS_WITH"},
+    {"source": "EMP-2217", "target": "repo_snapshot.zip", "relationship_type": "CO_OCCURS_WITH"},
+    {"source": "EMP-2217", "target": "S-02", "relationship_type": "CO_OCCURS_WITH"},
+    {"source": "S-02", "target": "203.0.113.88", "relationship_type": "CO_OCCURS_WITH"},
+    {"source": "S-02", "target": "TOK-9942-AX", "relationship_type": "CO_OCCURS_WITH"},
+    {"source": "TOK-9942-AX", "target": "203.0.113.88", "relationship_type": "CO_OCCURS_WITH"},
+    {"source": "TOK-9942-AX", "target": "repo_snapshot.zip", "relationship_type": "CO_OCCURS_WITH"}
+  ],
+  "expected_event_order": [
+    {"order_index": 1, "source_file": "vpn_auth.csv", "line_number": 2, "corrected_utc_timestamp": "2026-12-09T17:01:00Z", "label": "Failed VPN login #1 (corrected -120s)"},
+    {"order_index": 2, "source_file": "vpn_auth.csv", "line_number": 5, "corrected_utc_timestamp": "2026-12-09T17:02:45Z", "label": "Successful after-hours VPN login (corrected -120s)"},
+    {"order_index": 3, "source_file": "firewall.log", "line_number": 1, "corrected_utc_timestamp": "2026-12-09T17:03:15Z", "label": "Firewall VPN tunnel established"},
+    {"order_index": 4, "source_file": "active_directory.log", "line_number": 1, "corrected_utc_timestamp": "2026-12-09T17:04:10Z", "label": "Active Directory logon correlation"},
+    {"order_index": 5, "source_file": "cloud_audit.json", "line_number": 2, "corrected_utc_timestamp": "2026-12-09T17:06:00Z", "label": "Bulk download customer_db_backup.sql"},
+    {"order_index": 6, "source_file": "cloud_audit.json", "line_number": 13, "corrected_utc_timestamp": "2026-12-09T17:08:30Z", "label": "Archive download repo_snapshot.zip (1.8 GB)"},
+    {"order_index": 7, "source_file": "chat_export.txt", "line_number": 2, "corrected_utc_timestamp": "2026-12-09T17:11:00Z", "label": "API token TOK-9942-AX shared in chat"},
+    {"order_index": 8, "source_file": "cloud_audit.json", "line_number": 24, "corrected_utc_timestamp": "2026-12-09T17:14:20Z", "label": "Unauthorized external download from 203.0.113.88"}
+  ],
+  "expected_findings": [
+    {"rule_id": "RULE-VPN-01", "is_gap": false},
+    {"rule_id": "RULE-AD-01", "is_gap": false},
+    {"rule_id": "RULE-EXFIL-01", "is_gap": false},
+    {"rule_id": "RULE-TOKEN-01", "is_gap": false},
+    {"rule_id": "RULE-EXT-01", "is_gap": false},
+    {"rule_id": "GAP-FW-01", "is_gap": true}
+  ],
+  "retrieval_queries": [
+    {"query": "EMP-2217", "expected_file": "vpn_auth.csv", "expected_line": 2},
+    {"query": "00:1B:44:11:3A:B7", "expected_file": "active_directory.log", "expected_line": 1},
+    {"query": "TOK-9942-AX", "expected_file": "chat_export.txt", "expected_line": 2},
+    {"query": "203.0.113.88", "expected_file": "cloud_audit.json", "expected_line": 28},
+    {"query": "repo_snapshot.zip", "expected_file": "cloud_audit.json", "expected_line": 19}
+  ]
+}

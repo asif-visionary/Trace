@@ -1,0 +1,5 @@
+[2026-12-09T04:27:15Z] +91-98XXXXXX10 (S-01): Hello Ananya, this is KYC Desk (ID S-01). Your form on https://kyc-verify.payshield-alerts.example/upi-update is pending final PIN sync.
+[2026-12-09T04:28:05Z] +91-97XXXXXX22 (Ananya): I already submitted details for ACC-1042 on that link. Why is it showing pending?
+[2026-12-09T04:29:10Z] +91-98XXXXXX10 (S-01): Please approve the INR 48500 verification collect prompt to beneficiary ACC-9981; it reverses automatically.
+[2026-12-09T04:32:30Z] +91-98XXXXXX10 (S-01): [Internal Relay -> Mule Handler] Collect TXN-20261209-77 settled into ACC-9981 from ACC-1042 via 203.0.113.45. Proceed to split.
+[2026-12-09T04:36:10Z] +91-97XXXXXX22 (Ananya): INR 48500 was debited in TXN-20261209-77 to ACC-9981 and now +91-98XXXXXX10 is unreachable!
